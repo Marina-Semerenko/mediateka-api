@@ -1,0 +1,3 @@
+- todo: Document the API in `docs/openapi.yaml` using the OpenAPI format and provide a Swagger UI page; update the documentation alongside endpoint changes.
+- todo: Add sorting by rating to the media list.
+- todo: Add filtering by type to the media list.

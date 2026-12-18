@@ -44,3 +44,5 @@ These read-only checks were run successfully in this workspace:
 ## Docs
 
 Read `PRD.md` when changing or reviewing user-visible behavior, media lifecycle rules, privacy/ownership, or authentication scope; it records the product decisions and unresolved product questions.
+
+Read `ROADMAP.md` when choosing or starting a planned task.
