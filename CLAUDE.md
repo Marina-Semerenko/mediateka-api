@@ -46,3 +46,5 @@ These read-only checks were run successfully in this workspace:
 Read `PRD.md` when changing or reviewing user-visible behavior, media lifecycle rules, privacy/ownership, or authentication scope; it records the product decisions and unresolved product questions.
 
 Read `ROADMAP.md` when choosing or starting a planned task.
+
+Read the relevant feature specification in `specs/` before implementing or changing that feature. When an API endpoint changes, update its documentation in `docs/openapi.yaml` alongside the code.
