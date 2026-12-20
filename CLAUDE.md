@@ -36,8 +36,8 @@ These read-only checks were run successfully in this workspace:
 
 - A media rating is an integer from 1 to 5 at schema level, but it is permitted only when the resulting status is `completed` (`src/media/media.schema.ts:9-16`, `src/media/completion-rule.ts:20-43`). Keep both layers consistent.
 - `applyCompletionRule` sets `completedAt` when an item first becomes completed, preserves the existing date while it remains completed, and clears both rating and date when leaving completed (`src/media/completion-rule.ts:22-43`). The product owner has not yet specified any additional date policy; do not invent one.
-- List pagination defaults to page 1 and 20 items, with `perPage` capped at 100; do not silently change the API contract (`src/media/media.schema.ts:31-35`).
-- Authentication is cookie/session based. Never use a caller-supplied user ID to select another user's media (`src/middleware/authenticate.ts:19-47`, `src/media/media.service.ts:42-75`).
+- List pagination defaults to page 1 and 20 items, with `perPage` capped at 100; do not silently change the API contract (`src/media/media.schema.ts:31-44`).
+- Authentication is cookie/session based. Never use a caller-supplied user ID to select another user's media (`src/middleware/authenticate.ts:19-47`, `src/media/media.service.ts:44-83`).
 - `npm run dev` expects the configured `.env`; do not expose credentials in code or documentation.
 - The repository contains tests under `src/`, but running them currently removes/recreates `test.db` through the global setup. Treat tests as database-mutating until that setup is changed or an isolated disposable environment is authorized.
 
