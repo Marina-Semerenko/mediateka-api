@@ -47,4 +47,4 @@ Read `PRD.md` when changing or reviewing user-visible behavior, media lifecycle 
 
 Read `ROADMAP.md` when choosing or starting a planned task.
 
-Read the relevant feature specification in `specs/` before implementing or changing that feature. When an API endpoint changes, update its documentation in `docs/openapi.yaml` alongside the code.
+Read the relevant feature specification in `specs/` before implementing or changing that feature. `docs/openapi.yaml` is the API contract and must match the code in the same change. Update it whenever you add, remove, or change a route, a query/path/body parameter, an allowed value or default, a response field, a status code, or an error response. This includes changes made only in a Zod schema in `src/**/*.schema.ts`, the service, or the error handler, because they change what clients see. Before you finish, check that the endpoint's parameters, responses, and descriptions in the file still match the code, and mention in your report that you updated it (or why no update was needed).
