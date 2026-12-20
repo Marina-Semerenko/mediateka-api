@@ -13,8 +13,8 @@ info:
     on the first transition to `completed`, preserved while the item remains
     completed, and cleared when its status changes away from completed.
 servers:
-  - url: http://localhost:3000
-    description: Local development server
+  - url: /
+    description: The server that serves this documentation
 
 tags:
   - name: Authentication
@@ -298,7 +298,7 @@ components:
       type: apiKey
       in: cookie
       name: session
-      description: Set by successful registration or login. Missing, invalid and expired sessions all receive the same 401 response.
+      description: Set by successful registration or login. Sign in only through `POST /auth/login`; the Authorize dialog cannot set this cookie and is not used. Missing, invalid and expired sessions all receive the same 401 response.
   schemas:
     RegisterCredentials:
       type: object
