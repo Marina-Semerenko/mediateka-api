@@ -27,7 +27,7 @@ Let a user order their own media list by rating, so they can see their best-rate
 
 ## Edge cases
 
-- Most items have no rating, because only completed items can have one. With `status=planned` or `status=in progress`, no item has a rating, so the list keeps its current order.
+- Most items have no rating, because only completed items can have one. With `status=planned` or `status=in_progress`, no item has a rating, so the list keeps its current order.
 - `order` without `sortBy` is an error. It is not ignored.
 - Items that have no rating stay at the end for both sort directions. `asc` does not move them to the start.
 

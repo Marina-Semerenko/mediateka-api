@@ -139,7 +139,18 @@ paths:
     get:
       tags: [Media]
       summary: List the current user's media
-      description: Results contain only records owned by the authenticated account and are ordered newest first.
+      description: |
+        Results contain only records owned by the authenticated account. By
+        default they are ordered newest first. With `sortBy=rating`, records
+        are ordered by rating, and records without a rating always come last.
+        Records with the same rating, and records without a rating, are ordered
+        newest first.
+
+        Sorting works together with `status` and pagination: the filter and
+        the sort apply first, then the page is taken. The request fails with
+        `400` when `order` is sent without `sortBy`, when `sortBy` or `order`
+        has any other value or letter case, or when either one is empty or
+        repeated.
       security:
         - SessionCookie: []
       parameters:
@@ -148,6 +159,23 @@ paths:
           required: false
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sortBy
+          in: query
+          required: false
+          description: Sort field. Case-sensitive. Cannot be empty or repeated.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          required: false
+          description: |
+            Sort direction. Case-sensitive. Cannot be empty or repeated.
+            Allowed only together with `sortBy`; otherwise the request fails
+            with `400`. Defaults to `desc` when `sortBy` is set.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           required: false
