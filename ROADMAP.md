@@ -1,3 +1,3 @@
 - done: Document the current API in `docs/openapi.yaml` using the OpenAPI format and provide a Swagger UI page at `/docs`; update the documentation alongside endpoint changes. Cover only existing routes and their current behavior (exclude planned filtering/sorting and deployment instructions), document all endpoint error responses, and allow signing in as the demo user from Swagger UI to execute requests.
 - done: Add sorting by rating to the media list.
-- in progress: Add filtering by type to the media list.
+- done: Add filtering by type to the media list.

@@ -146,14 +146,26 @@ paths:
         Records with the same rating, and records without a rating, are ordered
         newest first.
 
-        Sorting works together with `status` and pagination: the filter and
-        the sort apply first, then the page is taken. The request fails with
-        `400` when `order` is sent without `sortBy`, when `sortBy` or `order`
-        has any other value or letter case, or when either one is empty or
-        repeated.
+        The `type` and `status` filters can be combined; a record must match
+        both. Filters and sorting apply first, then the page is taken.
+        `totalItems` and `totalPages` count only the matching records. When no
+        records match, or the page is past the last one, the response is `200`
+        with an empty `items` list.
+
+        The request fails with `400` when `order` is sent without `sortBy`,
+        when `type`, `sortBy` or `order` has any other value or letter case,
+        or when any of them is empty or repeated.
       security:
         - SessionCookie: []
       parameters:
+        - name: type
+          in: query
+          required: false
+          description: |
+            Return only records of this media type. Case-sensitive. Cannot be
+            empty or repeated. Without it, records of all types are returned.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           required: false
