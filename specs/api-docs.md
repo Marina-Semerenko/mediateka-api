@@ -32,11 +32,10 @@ Provide clear, interactive documentation for Mediateka's existing API so users c
 
 - Documentation for future filtering or sorting features.
 - Deployment instructions.
-- Additional behavior for repeated readings or playthroughs, or tracking seasons; the product requirements specify no additional behavior for these.
+- Additional behavior for repeated readings or playthroughs, or tracking seasons; the product requirements specify no additional behavior for these. The current record represents a single item, and any future requirements are tracked in `PRD.md`.
 - Authentication or session features beyond the existing behavior, such as password recovery or logging out all devices.
 
-## Open questions
+## Decisions
 
-- The precise set of error responses and their response bodies for every endpoint has not been specified here. The documentation must cover all endpoint errors, but the complete error contract remains to be confirmed.
-- The demo user's credentials and how users obtain them have not been specified in the product requirements or the answers so far.
-- The product requirements do not define additional requirements for multiple completions of the same work or per-season tracking; future behavior, if needed, remains undecided.
+- The error contract is the one recorded in `docs/openapi.yaml`, which lists the error responses of each endpoint. Validation errors (`400`) return `message` and `errors`, where `errors` maps each field to a list of messages. The other documented errors (`401`, `404`, `409`, `500`) return only `message`.
+- The demo user is `demo@example.com` with the password `password123`. The account is created by the database seed (`prisma/seed.ts`). Users find the credentials in `README.md` and in the API description and the login endpoint in `docs/openapi.yaml`.
